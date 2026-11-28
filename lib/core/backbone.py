@@ -60,8 +60,8 @@ class BackBone(Task):
         print(f"Continuing from experiment results saved in {cache_dir}")
         for filename in cache_dir.rglob("*.pt"):
             obj_name = filename.name
-            self.stuff[obj_name] = torch.load(cache_dir / filename)
-            self.loaded_stuff += obj_name
+            self.stuff[obj_name] = torch.load(filename)
+            self.loaded_stuff.append(obj_name)
 
     def setup_results_dir(self):
         """ If results directory doesnt exist, set it up. """
